@@ -1,1 +1,177 @@
 
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATIKA+ | Školská matematika</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f3ff;color:#20244b}
+header{background:linear-gradient(120deg,#4035a8,#7957df);color:white;padding:35px 20px;text-align:center}
+header h1{font-size:42px;margin:0}
+header p{font-size:17px}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;padding:18px}
+button{border:0;border-radius:12px;padding:12px 18px;background:#6751d5;color:white;cursor:pointer;font-size:15px}
+button:hover{background:#4035a8}
+main{max-width:850px;margin:auto;padding:15px}
+section{background:white;border-radius:18px;padding:23px;margin-bottom:18px;box-shadow:0 4px 15px #20244b12}
+h2{color:#5944c4}
+.tile{display:inline-block;background:#eeebff;border-radius:12px;padding:15px;margin:5px}
+input{padding:12px;border:1px solid #ccc;border-radius:9px;font-size:17px;max-width:100%}
+.answer{display:block;width:100%;margin:9px 0;background:#eeebff;color:#29234d;text-align:left}
+[hidden]{display:none!important}
+footer{text-align:center;padding:25px;color:#777}
+</style>
+</head>
+<body>
+<header>
+<h1>📐 MATIKA+</h1>
+<p>Matematika jednoducho a zábavne!</p>
+</header>
+<nav>
+<button onclick="show('home')">Domov</button>
+<button onclick="show('lessons')">Učivo</button>
+<button onclick="show('quiz')">Kvízy</button>
+<button onclick="show('calc')">Kalkulačka</button>
+<button onclick="show('formulas')">Vzorce</button>
+</nav>
+<main>
+<section id="home">
+<h2>Vitaj v MATIKA+! 👋</h2>
+<p>Objav svet matematiky. Nauč sa nové veci a otestuj svoje vedomosti.</p>
+<div class="tile">📚 Učivo</div>
+<div class="tile">🎯 Kvízy</div>
+<div class="tile">🧮 Kalkulačka</div>
+<div class="tile">📐 Vzorce</div>
+<h3>Začni sa učiť ešte dnes!</h3>
+<button onclick="show('lessons')">Preskúmať učivo</button>
+</section>
+<section id="lessons" hidden>
+<h2>📚 Matematické učivo</h2>
+<h3>Lineárne rovnice</h3>
+<p>Majú tvar ax + b = 0, kde a nie je nula.</p>
+<p>Príklad: 2x + 6 = 10 → 2x = 4 → x = 2.</p>
+<h3>Kvadratické rovnice</h3>
+<p>Majú tvar ax² + bx + c = 0.</p>
+<p>Diskriminant: D = b² − 4ac.</p>
+<p>x = (−b ± √D) / 2a.</p>
+<h3>Funkcie</h3>
+<p>Lineárna funkcia: y = ax + b.</p>
+<p>Kvadratická funkcia: y = ax² + bx + c.</p>
+<h3>Goniometria</h3>
+<p>sin α = protiľahlá odvesna / prepona.</p>
+<p>cos α = priľahlá odvesna / prepona.</p>
+<h3>Geometria</h3>
+<p>Obsah obdĺžnika: S = a × b.</p>
+<p>Obsah trojuholníka: S = (a × v) / 2.</p>
+<h3>Pravdepodobnosť</h3>
+<p>P(A) = priaznivé výsledky / všetky možné výsledky.</p>
+</section>
+<section id="quiz" hidden>
+<h2>🎯 Matematický kvíz</h2>
+<p id="progress"></p>
+<h3 id="question"></h3>
+<div id="answers"></div>
+<p id="feedback"></p>
+<p id="score"></p>
+<button id="next" onclick="nextQuestion()" hidden>Ďalej</button>
+<button onclick="startQuiz()">Začať odznova</button>
+</section>
+<section id="calc" hidden>
+<h2>🧮 Kalkulačka</h2>
+<p>Prvé číslo</p>
+<input id="a" type="number">
+<p>Operácia</p>
+<select id="op">
+<option value="+">Sčítanie +</option>
+<option value="-">Odčítanie −</option>
+<option value="*">Násobenie ×</option>
+<option value="/">Delenie ÷</option>
+<option value="^">Mocnina</option>
+</select>
+<p>Druhé číslo</p>
+<input id="b" type="number">
+<p><button onclick="calculate()">Vypočítať</button></p>
+<h3 id="result">Výsledok: —</h3>
+</section>
+<section id="formulas" hidden>
+<h2>📐 Zbierka vzorcov</h2>
+<p>Štvorec: S = a², O = 4a</p>
+<p>Obdĺžnik: S = a × b, O = 2(a + b)</p>
+<p>Trojuholník: S = (a × v) / 2</p>
+<p>Kruh: S = πr², O = 2πr</p>
+<p>Pytagorova veta: a² + b² = c²</p>
+<p>Diskriminant: D = b² − 4ac</p>
+<p>Percentá: časť = základ × percentá / 100</p>
+</section>
+</main>
+<footer>MATIKA+ | Školský projekt 2026</footer>
+<script>
+function show(id){
+document.querySelectorAll('main section').forEach(s=>s.hidden=true);
+document.getElementById(id).hidden=false;
+if(id==='quiz'&&!started)startQuiz();
+}
+function calculate(){
+let av=document.getElementById('a').value;
+let bv=document.getElementById('b').value;
+if(av===''||bv===''){result.textContent='Zadaj obe čísla.';return;}
+let a=Number(av),b=Number(bv),op=document.getElementById('op').value,r;
+if(op==='+')r=a+b;
+if(op==='-')r=a-b;
+if(op==='*')r=a*b;
+if(op==='/')r=b===0?'Nulou sa deliť nedá':a/b;
+if(op==='^')r=a**b;
+result.textContent='Výsledok: '+r;
+}
+const questions=[
+{q:'Koľko je 8 × 7?',a:['54','56','64'],c:1},
+{q:'Koľko je 15 + 25?',a:['35','40','45'],c:1},
+{q:'Vyrieš rovnicu 2x = 12.',a:['4','6','8'],c:1},
+{q:'Koľko stupňov má pravý uhol?',a:['45°','90°','180°'],c:1},
+{q:'Aký je obsah kruhu?',a:['πr²','2πr','a × b'],c:0},
+{q:'Koľko je 20 % zo 100?',a:['10','20','25'],c:1},
+{q:'Koľko je 3²?',a:['6','9','12'],c:1},
+{q:'Aký je súčet uhlov trojuholníka?',a:['90°','180°','360°'],c:1}
+];
+let index=0,points=0,answered=false,started=false;
+function startQuiz(){index=0;points=0;started=true;renderQuestion();}
+function renderQuestion(){
+answered=false;
+let q=questions[index];
+document.getElementById('progress').textContent='Otázka '+(index+1)+' z '+questions.length;
+document.getElementById('question').textContent=q.q;
+document.getElementById('feedback').textContent='';
+document.getElementById('score').textContent='Body: '+points;
+document.getElementById('next').hidden=true;
+let area=document.getElementById('answers');area.innerHTML='';
+q.a.forEach((v,i)=>{
+let btn=document.createElement('button');
+btn.className='answer';btn.textContent=v;
+btn.onclick=()=>checkAnswer(i);area.appendChild(btn);
+});
+}
+function checkAnswer(i){
+if(answered)return;answered=true;
+let q=questions[index];
+if(i===q.c){points++;feedback.textContent='✅ Správne! Výborne!';}
+else{feedback.textContent='❌ Správna odpoveď: '+q.a[q.c];}
+score.textContent='Body: '+points;
+next.hidden=false;
+next.textContent=index===questions.length-1?'Výsledok':'Ďalšia otázka';
+}
+function nextQuestion(){
+if(index<questions.length-1){index++;renderQuestion();}
+else{
+question.textContent='Kvíz dokončený! 🎉';
+answers.innerHTML='';
+progress.textContent='Tvoj výsledok';
+feedback.textContent='Získal si '+points+' z '+questions.length+' bodov.';
+next.hidden=true;
+}
+}
+</script>
+</body>
+</html>
+
